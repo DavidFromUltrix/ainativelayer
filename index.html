@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultrix Labs — AI Infrastructure for the Next Era</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white: #FAFAF8;
+    --off-white: #F0EEE8;
+    --black: #080807;
+    --dark: #0E0E0C;
+    --mid: #1A1A17;
+    --card: #151512;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.14);
+    --text: #E8E6DF;
+    --muted: #7A7870;
+    --accent: #C8F55A;
+    --accent-dim: rgba(200,245,90,0.12);
+    --accent-border: rgba(200,245,90,0.25);
+    --gold: #E8C56A;
+    --gold-dim: rgba(232,197,106,0.1);
+    --teal: #4DD9AC;
+    --teal-dim: rgba(77,217,172,0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--black);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(8,8,7,0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--white);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .nav-logo span {
+    color: var(--accent);
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  nav ul a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: var(--black) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 2px;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em !important;
+    transition: opacity 0.2s !important;
+  }
+
+  .nav-cta:hover { opacity: 0.85; color: var(--black) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 4rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 60% 30%, rgba(200,245,90,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 85% 60%, rgba(77,217,172,0.04) 0%, transparent 55%),
+      radial-gradient(ellipse 80% 40% at 10% 80%, rgba(232,197,106,0.03) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.4) 30%, rgba(0,0,0,0.4) 70%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3.2rem, 7vw, 6.5rem);
+    line-height: 1.0;
+    font-weight: 400;
+    color: var(--white);
+    max-width: 900px;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.5s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    max-width: 560px;
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 3rem;
+    font-weight: 400;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.7s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.9s forwards;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--black);
+    padding: 1rem 2.5rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: opacity 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .btn-ghost {
+    color: var(--muted);
+    padding: 1rem 2rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    border: 1px solid var(--border-strong);
+    border-radius: 2px;
+    transition: color 0.2s, border-color 0.2s;
+    display: inline-block;
+  }
+
+  .btn-ghost:hover { color: var(--white); border-color: rgba(255,255,255,0.25); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    right: 4rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeIn 1s 1.4s forwards;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+  }
+
+  /* MANIFESTO */
+  .manifesto {
+    padding: 10rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-tag::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .manifesto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .manifesto-headline {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.15;
+    color: var(--white);
+    font-weight: 400;
+  }
+
+  .manifesto-headline em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .manifesto-body {
+    padding-top: 0.5rem;
+  }
+
+  .manifesto-body p {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.85;
+    margin-bottom: 1.5rem;
+  }
+
+  .manifesto-body p strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .analogy-card {
+    margin-top: 2.5rem;
+    padding: 2rem;
+    border: 1px solid var(--gold-dim);
+    border-left: 3px solid var(--gold);
+    background: var(--gold-dim);
+    border-radius: 2px;
+  }
+
+  .analogy-card p {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--gold);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .analogy-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 1rem;
+    display: block;
+  }
+
+  /* PROBLEM */
+  .problem {
+    padding: 8rem 4rem;
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .problem-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 5rem;
+  }
+
+  .problem-cell {
+    background: var(--dark);
+    padding: 3rem 2.5rem;
+  }
+
+  .problem-cell .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3.5rem;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  .problem-cell h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 1rem;
+    letter-spacing: 0.01em;
+  }
+
+  .problem-cell p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* SOLUTION */
+  .solution {
+    padding: 10rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .solution-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    margin-bottom: 7rem;
+    align-items: center;
+  }
+
+  .solution-intro h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.15;
+    color: var(--white);
+    font-weight: 400;
+  }
+
+  .solution-intro h2 em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .solution-intro p {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  /* STACK VISUAL */
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 6rem;
+  }
+
+  .stack-row {
+    display: grid;
+    grid-template-columns: 180px 1fr auto;
+    background: var(--card);
+    align-items: stretch;
+    transition: background 0.2s;
+  }
+
+  .stack-row:hover { background: #1C1C19; }
+
+  .stack-layer {
+    padding: 1.8rem 2rem;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .stack-layer-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .stack-layer-label.l1 { color: var(--accent); }
+  .stack-layer-label.l2 { color: var(--teal); }
+  .stack-layer-label.l3 { color: var(--gold); }
+  .stack-layer-label.l4 { color: #B48EFF; }
+
+  .stack-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .stack-desc {
+    padding: 1.8rem 2.5rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+    display: flex;
+    align-items: center;
+  }
+
+  .stack-tags {
+    padding: 1.8rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-content: center;
+    border-left: 1px solid var(--border);
+    min-width: 160px;
+  }
+
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 2px;
+    text-align: center;
+    width: fit-content;
+  }
+
+  .tag.accent { background: var(--accent-dim); color: var(--accent); border: 1px solid var(--accent-border); }
+  .tag.teal { background: var(--teal-dim); color: var(--teal); border: 1px solid rgba(77,217,172,0.25); }
+  .tag.gold { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(232,197,106,0.25); }
+  .tag.purple { background: rgba(180,142,255,0.1); color: #B48EFF; border: 1px solid rgba(180,142,255,0.25); }
+
+  /* VERTICALS */
+  .verticals {
+    padding: 8rem 4rem;
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .verticals-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .verticals-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 5rem;
+  }
+
+  .vertical-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .vertical-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .vertical-card.finance::before { background: var(--teal); }
+  .vertical-card.retail::before { background: var(--gold); }
+
+  .vertical-card:hover { border-color: var(--border-strong); }
+
+  .vertical-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    font-size: 1.4rem;
+  }
+
+  .vertical-icon.finance { background: var(--teal-dim); }
+  .vertical-icon.retail { background: var(--gold-dim); }
+
+  .vertical-card h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+
+  .vertical-card .sector {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .vertical-card.finance .sector { color: var(--teal); }
+  .vertical-card.retail .sector { color: var(--gold); }
+
+  .vertical-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .use-cases {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .use-cases li {
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding-left: 1.2rem;
+    position: relative;
+  }
+
+  .use-cases li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+
+  /* VISION */
+  .vision {
+    padding: 10rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .vision h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    color: var(--white);
+    font-weight: 400;
+    max-width: 800px;
+    margin: 2rem auto 2.5rem;
+  }
+
+  .vision h2 em { font-style: italic; color: var(--accent); }
+
+  .vision-body {
+    max-width: 600px;
+    margin: 0 auto 5rem;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.85;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 5rem;
+    text-align: left;
+  }
+
+  .stat {
+    background: var(--card);
+    padding: 3rem;
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3.2rem;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 0.75rem;
+    font-weight: 400;
+  }
+
+  .stat-num span { color: var(--accent); }
+
+  .stat p {
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  /* HOW WE BUILD */
+  .build {
+    padding: 8rem 4rem;
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+  }
+
+  .build-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .build-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 5rem;
+  }
+
+  .build-step {
+    background: var(--dark);
+    padding: 3rem 2rem;
+  }
+
+  .step-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 2rem;
+  }
+
+  .build-step h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+
+  .build-step p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* WHY NOW */
+  .why-now {
+    padding: 10rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 5rem;
+  }
+
+  .why-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2.5rem;
+    background: var(--card);
+    transition: border-color 0.3s;
+  }
+
+  .why-card:hover { border-color: var(--accent-border); }
+
+  .why-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+
+  .why-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  .why-card .why-icon {
+    font-size: 1.2rem;
+    margin-bottom: 1.25rem;
+    opacity: 0.8;
+  }
+
+  /* CTA */
+  .cta {
+    padding: 10rem 4rem;
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(200,245,90,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    color: var(--white);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+
+  .cta h2 em { font-style: italic; color: var(--accent); }
+
+  .cta p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 500px;
+    margin: 0 auto 3.5rem;
+    line-height: 1.8;
+    position: relative;
+  }
+
+  .cta-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    position: relative;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .footer-logo span { color: var(--accent); }
+
+  footer p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  footer nav ul {
+    gap: 2rem;
+  }
+
+  footer nav ul a {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* DIVIDER */
+  .divider {
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--border-strong), transparent);
+    margin: 0 auto;
+  }
+
+  /* TICKER */
+  .ticker {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+    overflow: hidden;
+    background: var(--dark);
+  }
+
+  .ticker-inner {
+    display: flex;
+    gap: 5rem;
+    white-space: nowrap;
+    animation: ticker 30s linear infinite;
+    width: max-content;
+  }
+
+  .ticker-item {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .ticker-item::after {
+    content: '✦';
+    color: var(--accent);
+    font-size: 0.5rem;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Ultrix<span>.</span></a>
+  <ul>
+    <li><a href="#vision">Vision</a></li>
+    <li><a href="#solution">Platform</a></li>
+    <li><a href="#verticals">Verticals</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <p class="hero-label">Ultrix Labs — AI Infrastructure</p>
+  <h1>Building the <em>native layer</em> for the AI era of software</h1>
+  <p class="hero-sub">Current AI in enterprise is like a car engine bolted onto a horse carriage. We're building the chassis for what comes next — infrastructure that lets software think, act, and collaborate the way humans always wished it could.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Partner with Us</a>
+    <a href="#vision" class="btn-ghost">Our Vision →</a>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Agent-native infrastructure</span>
+    <span class="ticker-item">Finance & Banking</span>
+    <span class="ticker-item">Retail Intelligence</span>
+    <span class="ticker-item">Privacy-first architecture</span>
+    <span class="ticker-item">AI Software Factory</span>
+    <span class="ticker-item">Inter-agent communication</span>
+    <span class="ticker-item">Enterprise-grade security</span>
+    <span class="ticker-item">Next-gen application layer</span>
+    <span class="ticker-item">Agent-native infrastructure</span>
+    <span class="ticker-item">Finance & Banking</span>
+    <span class="ticker-item">Retail Intelligence</span>
+    <span class="ticker-item">Privacy-first architecture</span>
+    <span class="ticker-item">AI Software Factory</span>
+    <span class="ticker-item">Inter-agent communication</span>
+    <span class="ticker-item">Enterprise-grade security</span>
+    <span class="ticker-item">Next-gen application layer</span>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="vision">
+  <div class="manifesto-grid">
+    <div>
+      <div class="section-tag reveal">The Inflection Point</div>
+      <h2 class="manifesto-headline reveal reveal-delay-1">Software is about to look very <em>different</em> than it does today</h2>
+    </div>
+    <div class="manifesto-body reveal reveal-delay-2">
+      <p>We're living through a transition as significant as the shift from command-line to graphical interfaces — but most enterprises are bolting AI onto legacy software and calling it transformation.</p>
+      <p>The next generation of applications won't have menus to navigate, forms to fill, or dashboards to interpret. <strong>They'll understand what you need and orchestrate the work themselves.</strong> Software that negotiates, executes, and reports — while you focus on decisions that actually require a human.</p>
+      <p>This isn't incremental improvement. It requires an entirely new infrastructure stack — one built for agents, not users.</p>
+      <div class="analogy-card">
+        <p>"The first automobiles were just a car engine mounted on a horse carriage. Nobody could fully imagine what cars would eventually become — or what roads, cities, and economies would be redesigned around them."</p>
+        <span class="analogy-label">— The Ultrix Analogy for AI in Enterprise</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="problem-inner">
+    <div class="section-tag reveal">The Problem</div>
+    <div class="problem-grid">
+      <div class="problem-cell reveal">
+        <div class="num">01</div>
+        <h3>AI is grafted, not native</h3>
+        <p>Enterprises add AI chatbots on top of rigid legacy systems. The underlying architecture wasn't designed for agents — data silos, brittle APIs, and permission walls prevent AI from operating at its potential.</p>
+      </div>
+      <div class="problem-cell reveal reveal-delay-1">
+        <div class="num">02</div>
+        <h3>No infrastructure for agent collaboration</h3>
+        <p>The future requires agents talking to agents — across departments, companies, and systems. Today, there's no safe, standardized, auditable way for software agents to negotiate and execute tasks at enterprise scale.</p>
+      </div>
+      <div class="problem-cell reveal reveal-delay-2">
+        <div class="num">03</div>
+        <h3>Privacy and access are unsolved</h3>
+        <p>For AI to truly help, it needs deep access to sensitive financial, retail, and operational data. Building that access layer with proper governance, consent, and security is a massive engineering problem nobody has solved at scale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution" id="solution">
+  <div class="solution-intro">
+    <div>
+      <div class="section-tag reveal">The Platform</div>
+      <h2 class="reveal reveal-delay-1">Your company's own <em>AI Software Factory</em></h2>
+    </div>
+    <p class="reveal reveal-delay-2">We build the complete infrastructure layer — from data access and privacy protocols to agent orchestration and native AI interfaces — so enterprise teams can ship the next generation of applications without starting from scratch.</p>
+  </div>
+
+  <div class="stack reveal">
+    <div class="stack-row">
+      <div class="stack-layer">
+        <span class="stack-layer-label l1">Layer 01</span>
+        <span class="stack-name">Agent Mesh</span>
+      </div>
+      <div class="stack-desc">
+        The coordination fabric for multi-agent workflows. Agents discover capabilities, negotiate tasks, and communicate outcomes through a secure, auditable protocol layer — the successor to REST APIs for AI-native systems.
+      </div>
+      <div class="stack-tags">
+        <span class="tag accent">AI-native</span>
+        <span class="tag accent">Auditable</span>
+      </div>
+    </div>
+    <div class="stack-row">
+      <div class="stack-layer">
+        <span class="stack-layer-label l2">Layer 02</span>
+        <span class="stack-name">Privacy & Access</span>
+      </div>
+      <div class="stack-desc">
+        Granular data permission architecture allowing AI agents to access enterprise data with full governance controls — consent management, access scoping, real-time audit trails, and compliance-ready logging for finance and retail.
+      </div>
+      <div class="stack-tags">
+        <span class="tag teal">Compliant</span>
+        <span class="tag teal">Encrypted</span>
+      </div>
+    </div>
+    <div class="stack-row">
+      <div class="stack-layer">
+        <span class="stack-layer-label l3">Layer 03</span>
+        <span class="stack-name">Integration Layer</span>
+      </div>
+      <div class="stack-desc">
+        Native connectors and AI-first alternatives to traditional APIs. Enterprises keep their existing systems — we build the bridge that makes them agent-accessible, replacing fragile webhooks with intelligent, self-healing connections.
+      </div>
+      <div class="stack-tags">
+        <span class="tag gold">Self-healing</span>
+        <span class="tag gold">Modular</span>
+      </div>
+    </div>
+    <div class="stack-row">
+      <div class="stack-layer">
+        <span class="stack-layer-label l4">Layer 04</span>
+        <span class="stack-name">App Factory</span>
+      </div>
+      <div class="stack-desc">
+        A production pipeline for shipping AI-native applications continuously. Templates, deployment tooling, observability dashboards, and human-in-the-loop controls — everything a team needs to build and maintain agent-powered products.
+      </div>
+      <div class="stack-tags">
+        <span class="tag purple">Deployable</span>
+        <span class="tag purple">Observable</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERTICALS -->
+<section class="verticals" id="verticals">
+  <div class="verticals-inner">
+    <div class="section-tag reveal">Target Verticals</div>
+    <div class="verticals-grid">
+      <div class="vertical-card finance reveal">
+        <div class="vertical-icon finance">🏦</div>
+        <span class="sector">Finance & Banking</span>
+        <h3>Where compliance meets intelligence</h3>
+        <p>Financial services sit on oceans of data that existing software barely touches. AI-native applications can eliminate the manual burden of compliance, credit, risk, and customer service — not by replacing humans, but by handling everything they shouldn't have to do in the first place.</p>
+        <ul class="use-cases">
+          <li>Autonomous compliance monitoring and reporting agents</li>
+          <li>Real-time fraud detection with explainable decisions</li>
+          <li>Personal finance agents that proactively manage client portfolios</li>
+          <li>Loan origination orchestrated end-to-end by agents</li>
+          <li>Cross-bank settlement and reconciliation automation</li>
+        </ul>
+      </div>
+      <div class="vertical-card retail reveal reveal-delay-1">
+        <div class="vertical-icon retail">🛍️</div>
+        <span class="sector">Retail & Commerce</span>
+        <h3>Turning every customer moment into intelligence</h3>
+        <p>Retail is about anticipation. AI-native applications don't wait for a customer to search — they predict, personalize, and act. From supply chain to storefront, agents can manage the entire operational complexity so humans focus on relationships, creativity, and growth.</p>
+        <ul class="use-cases">
+          <li>Demand forecasting agents that auto-adjust inventory in real time</li>
+          <li>Hyper-personalized shopping experiences without manual curation</li>
+          <li>AI buyers that negotiate with suppliers and optimize margins</li>
+          <li>Returns and logistics handled autonomously end-to-end</li>
+          <li>Cross-channel attribution and budget agents</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="vision">
+  <div class="section-tag reveal" style="justify-content: center;">The Opportunity</div>
+  <h2 class="reveal">The companies that build this infrastructure <em>now</em> will own the next decade</h2>
+  <p class="vision-body reveal">We're at the same inflection point the internet had in 1995. The rails are being laid. Ultrix Labs is building the infrastructure, not the apps that run on it — which means one platform serves an entire ecosystem of enterprise builders.</p>
+  <div class="stats-row reveal">
+    <div class="stat">
+      <div class="stat-num">$4<span>T</span></div>
+      <p>Estimated global enterprise software market by 2030, with AI-native tools projected to capture the majority of new spend</p>
+    </div>
+    <div class="stat">
+      <div class="stat-num">80<span>%</span></div>
+      <p>Of enterprise workflows still require significant human handling despite existing automation — the exact gap AI-native infrastructure is built to close</p>
+    </div>
+    <div class="stat">
+      <div class="stat-num">0<span>→1</span></div>
+      <p>Today's agent infrastructure landscape. No dominant platform has been established — the window to become foundational is open right now</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE BUILD -->
+<section class="build">
+  <div class="build-inner">
+    <div class="section-tag reveal">Our Process</div>
+    <div class="build-steps">
+      <div class="build-step reveal">
+        <div class="step-num">STEP 01</div>
+        <h3>Discovery & Architecture</h3>
+        <p>We embed with your team to map existing data flows, identify agent opportunities, and design a phased infrastructure roadmap that fits your regulatory and technical context.</p>
+      </div>
+      <div class="build-step reveal reveal-delay-1">
+        <div class="step-num">STEP 02</div>
+        <h3>Access & Privacy Layer</h3>
+        <p>We build the data access infrastructure — consent frameworks, scoping controls, and audit trails — so your agents can operate on real data with full governance.</p>
+      </div>
+      <div class="build-step reveal reveal-delay-2">
+        <div class="step-num">STEP 03</div>
+        <h3>Agent Mesh Deployment</h3>
+        <p>We deploy the coordination layer, connect your existing systems, and stand up the first agents. Human-in-the-loop controls ensure confidence before full autonomy is granted.</p>
+      </div>
+      <div class="build-step reveal reveal-delay-3">
+        <div class="step-num">STEP 04</div>
+        <h3>Software Factory Handoff</h3>
+        <p>Your team gets a production-ready platform to continuously ship AI-native applications — with our team available as ongoing infrastructure partners for expansion and scaling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY NOW -->
+<section class="why-now">
+  <div class="section-tag reveal">Why Ultrix Labs</div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon">⚡</div>
+      <h3>Infrastructure-first thinking</h3>
+      <p>We don't build point solutions. We build the layer beneath the layer — so every application your team ships benefits from a compounding foundation rather than isolated wins.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-icon">🔒</div>
+      <h3>Privacy and compliance by design</h3>
+      <p>Finance and retail are regulated industries. Our infrastructure is designed from day one with audit trails, data minimization, and enterprise governance — not bolted on as an afterthought.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-icon">🌐</div>
+      <h3>Global, near-shore delivery</h3>
+      <p>Our team operates across time zones with senior engineers and AI specialists embedded in client delivery — giving you the responsiveness of an internal team with the expertise of a specialized firm.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-3">
+      <div class="why-icon">🚀</div>
+      <h3>Positioned at the frontier</h3>
+      <p>We track the AI landscape at the model, tooling, and protocol level. When standards shift — and they will — your infrastructure shifts with them because we built it to be adaptable, not brittle.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="section-tag" style="justify-content: center;">Let's Build It</div>
+  <h2>Ready to build the <em>infrastructure</em> of what comes next?</h2>
+  <p>Whether you're a financial institution looking to lead, a retailer ready to transform, or an investor who sees what we see — we'd like to talk.</p>
+  <div class="cta-actions">
+    <a href="https://calendly.com/davidfromultrix/30-minute-discovery-call" class="btn-primary" target="_blank">Schedule a Discovery Call</a>
+    <a href="https://ultrix.digital/contact" class="btn-ghost" target="_blank">Send a Message</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="https://ultrix.digital" class="footer-logo" target="_blank">Ultrix Labs<span>.</span></a>
+  <nav>
+    <ul>
+      <li><a href="https://ultrix.digital/service">Services</a></li>
+      <li><a href="https://ultrix.digital/about">About</a></li>
+      <li><a href="https://talent.ultrix.digital">Join Us</a></li>
+      <li><a href="https://ultrix.digital/contact">Contact</a></li>
+    </ul>
+  </nav>
+  <p>© 2025 Ultrix Labs · ultrix.digital</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
